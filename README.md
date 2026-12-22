@@ -31,6 +31,17 @@
 $ npm install
 ```
 
+## Database
+
+The local PostgreSQL service listens on port `5434` to avoid conflicting with
+other PostgreSQL instances on the host. Configure `DATABASE_URL` in `.env` to
+use `localhost:5434`, then start PostgreSQL and apply the Prisma migrations:
+
+```bash
+$ docker compose up -d
+$ npx prisma migrate dev
+```
+
 ## Compile and run the project
 
 ```bash

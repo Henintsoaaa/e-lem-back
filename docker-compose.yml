@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: mpanazava-elearning-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mpanazava_elearning
+      POSTGRES_USER: mpanazava
+      POSTGRES_PASSWORD: mpanazava_dev
+      TZ: Indian/Antananarivo
+    ports:
+      - '5434:5432'
+    volumes:
+      - mpanazava_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U mpanazava -d mpanazava_elearning']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mpanazava_pgdata:
