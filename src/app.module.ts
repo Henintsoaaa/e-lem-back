@@ -23,8 +23,36 @@ import { BadgesModule } from './modules/badges/badges.module';
 import { ParentalConsentsModule } from './modules/parental-consents/parental-consents.module';
 import { UsersModule } from './modules/users/users.module';
 
+import { ConfigModule } from '@nestjs/config';
+import * as Joi from 'joi';
+
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+
+      validationSchema: Joi.object({
+        DATABASE_URL: Joi.string()
+          .uri({ scheme: ['postgres', 'postgresql'] })
+          .required(),
+
+        PORT: Joi.number().port().default(3000),
+
+        NODE_ENV: Joi.string()
+          .valid('development', 'production', 'test')
+          .default('development'),
+
+        CORS_ORIGIN: Joi.string().optional(),
+      }).unknown(true),
+
+      validationOptions: {
+        libraryOptions: {
+          abortEarly: false,
+          allowUnknown: true,
+        },
+      },
+    }),
+
     PrismaModule,
     AuthModule,
     UsersModule,
