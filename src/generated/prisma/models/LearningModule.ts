@@ -226,6 +226,7 @@ export type LearningModuleWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"LearningModule"> | Date | string
   badge?: Prisma.XOR<Prisma.BadgeScalarRelationFilter, Prisma.BadgeWhereInput>
   activities?: Prisma.ActivityListRelationFilter
+  completions?: Prisma.ModuleCompletionListRelationFilter
 }
 
 export type LearningModuleOrderByWithRelationInput = {
@@ -238,6 +239,7 @@ export type LearningModuleOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   badge?: Prisma.BadgeOrderByWithRelationInput
   activities?: Prisma.ActivityOrderByRelationAggregateInput
+  completions?: Prisma.ModuleCompletionOrderByRelationAggregateInput
 }
 
 export type LearningModuleWhereUniqueInput = Prisma.AtLeast<{
@@ -254,6 +256,7 @@ export type LearningModuleWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"LearningModule"> | Date | string
   badge?: Prisma.XOR<Prisma.BadgeScalarRelationFilter, Prisma.BadgeWhereInput>
   activities?: Prisma.ActivityListRelationFilter
+  completions?: Prisma.ModuleCompletionListRelationFilter
 }, "id" | "badgeId_order">
 
 export type LearningModuleOrderByWithAggregationInput = {
@@ -293,6 +296,7 @@ export type LearningModuleCreateInput = {
   updatedAt?: Date | string
   badge: Prisma.BadgeCreateNestedOneWithoutModulesInput
   activities?: Prisma.ActivityCreateNestedManyWithoutModuleInput
+  completions?: Prisma.ModuleCompletionCreateNestedManyWithoutModuleInput
 }
 
 export type LearningModuleUncheckedCreateInput = {
@@ -304,6 +308,7 @@ export type LearningModuleUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutModuleInput
+  completions?: Prisma.ModuleCompletionUncheckedCreateNestedManyWithoutModuleInput
 }
 
 export type LearningModuleUpdateInput = {
@@ -315,6 +320,7 @@ export type LearningModuleUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   badge?: Prisma.BadgeUpdateOneRequiredWithoutModulesNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutModuleNestedInput
+  completions?: Prisma.ModuleCompletionUpdateManyWithoutModuleNestedInput
 }
 
 export type LearningModuleUncheckedUpdateInput = {
@@ -326,6 +332,7 @@ export type LearningModuleUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutModuleNestedInput
+  completions?: Prisma.ModuleCompletionUncheckedUpdateManyWithoutModuleNestedInput
 }
 
 export type LearningModuleCreateManyInput = {
@@ -467,6 +474,20 @@ export type LearningModuleUpdateOneRequiredWithoutActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LearningModuleUpdateToOneWithWhereWithoutActivitiesInput, Prisma.LearningModuleUpdateWithoutActivitiesInput>, Prisma.LearningModuleUncheckedUpdateWithoutActivitiesInput>
 }
 
+export type LearningModuleCreateNestedOneWithoutCompletionsInput = {
+  create?: Prisma.XOR<Prisma.LearningModuleCreateWithoutCompletionsInput, Prisma.LearningModuleUncheckedCreateWithoutCompletionsInput>
+  connectOrCreate?: Prisma.LearningModuleCreateOrConnectWithoutCompletionsInput
+  connect?: Prisma.LearningModuleWhereUniqueInput
+}
+
+export type LearningModuleUpdateOneRequiredWithoutCompletionsNestedInput = {
+  create?: Prisma.XOR<Prisma.LearningModuleCreateWithoutCompletionsInput, Prisma.LearningModuleUncheckedCreateWithoutCompletionsInput>
+  connectOrCreate?: Prisma.LearningModuleCreateOrConnectWithoutCompletionsInput
+  upsert?: Prisma.LearningModuleUpsertWithoutCompletionsInput
+  connect?: Prisma.LearningModuleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LearningModuleUpdateToOneWithWhereWithoutCompletionsInput, Prisma.LearningModuleUpdateWithoutCompletionsInput>, Prisma.LearningModuleUncheckedUpdateWithoutCompletionsInput>
+}
+
 export type LearningModuleCreateWithoutBadgeInput = {
   id?: string
   titleI18n: Prisma.JsonNullValueInput | runtime.InputJsonValue
@@ -475,6 +496,7 @@ export type LearningModuleCreateWithoutBadgeInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   activities?: Prisma.ActivityCreateNestedManyWithoutModuleInput
+  completions?: Prisma.ModuleCompletionCreateNestedManyWithoutModuleInput
 }
 
 export type LearningModuleUncheckedCreateWithoutBadgeInput = {
@@ -485,6 +507,7 @@ export type LearningModuleUncheckedCreateWithoutBadgeInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutModuleInput
+  completions?: Prisma.ModuleCompletionUncheckedCreateNestedManyWithoutModuleInput
 }
 
 export type LearningModuleCreateOrConnectWithoutBadgeInput = {
@@ -534,6 +557,7 @@ export type LearningModuleCreateWithoutActivitiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   badge: Prisma.BadgeCreateNestedOneWithoutModulesInput
+  completions?: Prisma.ModuleCompletionCreateNestedManyWithoutModuleInput
 }
 
 export type LearningModuleUncheckedCreateWithoutActivitiesInput = {
@@ -544,6 +568,7 @@ export type LearningModuleUncheckedCreateWithoutActivitiesInput = {
   order?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  completions?: Prisma.ModuleCompletionUncheckedCreateNestedManyWithoutModuleInput
 }
 
 export type LearningModuleCreateOrConnectWithoutActivitiesInput = {
@@ -570,6 +595,7 @@ export type LearningModuleUpdateWithoutActivitiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   badge?: Prisma.BadgeUpdateOneRequiredWithoutModulesNestedInput
+  completions?: Prisma.ModuleCompletionUpdateManyWithoutModuleNestedInput
 }
 
 export type LearningModuleUncheckedUpdateWithoutActivitiesInput = {
@@ -580,6 +606,67 @@ export type LearningModuleUncheckedUpdateWithoutActivitiesInput = {
   order?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completions?: Prisma.ModuleCompletionUncheckedUpdateManyWithoutModuleNestedInput
+}
+
+export type LearningModuleCreateWithoutCompletionsInput = {
+  id?: string
+  titleI18n: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  keyMessageI18n?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  order?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  badge: Prisma.BadgeCreateNestedOneWithoutModulesInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutModuleInput
+}
+
+export type LearningModuleUncheckedCreateWithoutCompletionsInput = {
+  id?: string
+  badgeId: string
+  titleI18n: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  keyMessageI18n?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  order?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutModuleInput
+}
+
+export type LearningModuleCreateOrConnectWithoutCompletionsInput = {
+  where: Prisma.LearningModuleWhereUniqueInput
+  create: Prisma.XOR<Prisma.LearningModuleCreateWithoutCompletionsInput, Prisma.LearningModuleUncheckedCreateWithoutCompletionsInput>
+}
+
+export type LearningModuleUpsertWithoutCompletionsInput = {
+  update: Prisma.XOR<Prisma.LearningModuleUpdateWithoutCompletionsInput, Prisma.LearningModuleUncheckedUpdateWithoutCompletionsInput>
+  create: Prisma.XOR<Prisma.LearningModuleCreateWithoutCompletionsInput, Prisma.LearningModuleUncheckedCreateWithoutCompletionsInput>
+  where?: Prisma.LearningModuleWhereInput
+}
+
+export type LearningModuleUpdateToOneWithWhereWithoutCompletionsInput = {
+  where?: Prisma.LearningModuleWhereInput
+  data: Prisma.XOR<Prisma.LearningModuleUpdateWithoutCompletionsInput, Prisma.LearningModuleUncheckedUpdateWithoutCompletionsInput>
+}
+
+export type LearningModuleUpdateWithoutCompletionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  titleI18n?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  keyMessageI18n?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  badge?: Prisma.BadgeUpdateOneRequiredWithoutModulesNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutModuleNestedInput
+}
+
+export type LearningModuleUncheckedUpdateWithoutCompletionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  badgeId?: Prisma.StringFieldUpdateOperationsInput | string
+  titleI18n?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  keyMessageI18n?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutModuleNestedInput
 }
 
 export type LearningModuleCreateManyBadgeInput = {
@@ -599,6 +686,7 @@ export type LearningModuleUpdateWithoutBadgeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activities?: Prisma.ActivityUpdateManyWithoutModuleNestedInput
+  completions?: Prisma.ModuleCompletionUpdateManyWithoutModuleNestedInput
 }
 
 export type LearningModuleUncheckedUpdateWithoutBadgeInput = {
@@ -609,6 +697,7 @@ export type LearningModuleUncheckedUpdateWithoutBadgeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutModuleNestedInput
+  completions?: Prisma.ModuleCompletionUncheckedUpdateManyWithoutModuleNestedInput
 }
 
 export type LearningModuleUncheckedUpdateManyWithoutBadgeInput = {
@@ -627,10 +716,12 @@ export type LearningModuleUncheckedUpdateManyWithoutBadgeInput = {
 
 export type LearningModuleCountOutputType = {
   activities: number
+  completions: number
 }
 
 export type LearningModuleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   activities?: boolean | LearningModuleCountOutputTypeCountActivitiesArgs
+  completions?: boolean | LearningModuleCountOutputTypeCountCompletionsArgs
 }
 
 /**
@@ -650,6 +741,13 @@ export type LearningModuleCountOutputTypeCountActivitiesArgs<ExtArgs extends run
   where?: Prisma.ActivityWhereInput
 }
 
+/**
+ * LearningModuleCountOutputType without action
+ */
+export type LearningModuleCountOutputTypeCountCompletionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ModuleCompletionWhereInput
+}
+
 
 export type LearningModuleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -661,6 +759,7 @@ export type LearningModuleSelect<ExtArgs extends runtime.Types.Extensions.Intern
   updatedAt?: boolean
   badge?: boolean | Prisma.BadgeDefaultArgs<ExtArgs>
   activities?: boolean | Prisma.LearningModule$activitiesArgs<ExtArgs>
+  completions?: boolean | Prisma.LearningModule$completionsArgs<ExtArgs>
   _count?: boolean | Prisma.LearningModuleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["learningModule"]>
 
@@ -700,6 +799,7 @@ export type LearningModuleOmit<ExtArgs extends runtime.Types.Extensions.Internal
 export type LearningModuleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   badge?: boolean | Prisma.BadgeDefaultArgs<ExtArgs>
   activities?: boolean | Prisma.LearningModule$activitiesArgs<ExtArgs>
+  completions?: boolean | Prisma.LearningModule$completionsArgs<ExtArgs>
   _count?: boolean | Prisma.LearningModuleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LearningModuleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -714,6 +814,7 @@ export type $LearningModulePayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     badge: Prisma.$BadgePayload<ExtArgs>
     activities: Prisma.$ActivityPayload<ExtArgs>[]
+    completions: Prisma.$ModuleCompletionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1119,6 +1220,7 @@ export interface Prisma__LearningModuleClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   badge<T extends Prisma.BadgeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BadgeDefaultArgs<ExtArgs>>): Prisma.Prisma__BadgeClient<runtime.Types.Result.GetResult<Prisma.$BadgePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   activities<T extends Prisma.LearningModule$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LearningModule$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  completions<T extends Prisma.LearningModule$completionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LearningModule$completionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModuleCompletionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1577,6 +1679,30 @@ export type LearningModule$activitiesArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.ActivityScalarFieldEnum | Prisma.ActivityScalarFieldEnum[]
+}
+
+/**
+ * LearningModule.completions
+ */
+export type LearningModule$completionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ModuleCompletion
+   */
+  select?: Prisma.ModuleCompletionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ModuleCompletion
+   */
+  omit?: Prisma.ModuleCompletionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ModuleCompletionInclude<ExtArgs> | null
+  where?: Prisma.ModuleCompletionWhereInput
+  orderBy?: Prisma.ModuleCompletionOrderByWithRelationInput | Prisma.ModuleCompletionOrderByWithRelationInput[]
+  cursor?: Prisma.ModuleCompletionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ModuleCompletionScalarFieldEnum | Prisma.ModuleCompletionScalarFieldEnum[]
 }
 
 /**

@@ -1,9 +1,12 @@
 import { Module } from '@nestjs/common';
+import { PrismaModule } from '../../prisma/prisma.module';
+import { EnrollmentsModule } from '../enrollments/enrollments.module';
 import { ProgressController } from './progress.controller';
 import { ProgressService } from './progress.service';
 
 @Module({
+  imports: [PrismaModule, EnrollmentsModule],
   controllers: [ProgressController],
-  providers: [ProgressService]
+  providers: [ProgressService],
 })
 export class ProgressModule {}

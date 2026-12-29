@@ -227,6 +227,7 @@ export type EnrollmentWhereInput = {
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   badge?: Prisma.XOR<Prisma.BadgeScalarRelationFilter, Prisma.BadgeWhereInput>
   activityProgress?: Prisma.ActivityProgressListRelationFilter
+  moduleCompletions?: Prisma.ModuleCompletionListRelationFilter
 }
 
 export type EnrollmentOrderByWithRelationInput = {
@@ -239,6 +240,7 @@ export type EnrollmentOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   badge?: Prisma.BadgeOrderByWithRelationInput
   activityProgress?: Prisma.ActivityProgressOrderByRelationAggregateInput
+  moduleCompletions?: Prisma.ModuleCompletionOrderByRelationAggregateInput
 }
 
 export type EnrollmentWhereUniqueInput = Prisma.AtLeast<{
@@ -255,6 +257,7 @@ export type EnrollmentWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   badge?: Prisma.XOR<Prisma.BadgeScalarRelationFilter, Prisma.BadgeWhereInput>
   activityProgress?: Prisma.ActivityProgressListRelationFilter
+  moduleCompletions?: Prisma.ModuleCompletionListRelationFilter
 }, "id" | "userId_badgeId">
 
 export type EnrollmentOrderByWithAggregationInput = {
@@ -291,6 +294,7 @@ export type EnrollmentCreateInput = {
   user: Prisma.UserCreateNestedOneWithoutEnrollmentsInput
   badge: Prisma.BadgeCreateNestedOneWithoutEnrollmentsInput
   activityProgress?: Prisma.ActivityProgressCreateNestedManyWithoutEnrollmentInput
+  moduleCompletions?: Prisma.ModuleCompletionCreateNestedManyWithoutEnrollmentInput
 }
 
 export type EnrollmentUncheckedCreateInput = {
@@ -301,6 +305,7 @@ export type EnrollmentUncheckedCreateInput = {
   progressPct?: number
   badgeAwardedAt?: Date | string | null
   activityProgress?: Prisma.ActivityProgressUncheckedCreateNestedManyWithoutEnrollmentInput
+  moduleCompletions?: Prisma.ModuleCompletionUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type EnrollmentUpdateInput = {
@@ -311,6 +316,7 @@ export type EnrollmentUpdateInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutEnrollmentsNestedInput
   badge?: Prisma.BadgeUpdateOneRequiredWithoutEnrollmentsNestedInput
   activityProgress?: Prisma.ActivityProgressUpdateManyWithoutEnrollmentNestedInput
+  moduleCompletions?: Prisma.ModuleCompletionUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateInput = {
@@ -321,6 +327,7 @@ export type EnrollmentUncheckedUpdateInput = {
   progressPct?: Prisma.IntFieldUpdateOperationsInput | number
   badgeAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activityProgress?: Prisma.ActivityProgressUncheckedUpdateManyWithoutEnrollmentNestedInput
+  moduleCompletions?: Prisma.ModuleCompletionUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type EnrollmentCreateManyInput = {
@@ -501,6 +508,20 @@ export type EnrollmentUpdateOneRequiredWithoutActivityProgressNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EnrollmentUpdateToOneWithWhereWithoutActivityProgressInput, Prisma.EnrollmentUpdateWithoutActivityProgressInput>, Prisma.EnrollmentUncheckedUpdateWithoutActivityProgressInput>
 }
 
+export type EnrollmentCreateNestedOneWithoutModuleCompletionsInput = {
+  create?: Prisma.XOR<Prisma.EnrollmentCreateWithoutModuleCompletionsInput, Prisma.EnrollmentUncheckedCreateWithoutModuleCompletionsInput>
+  connectOrCreate?: Prisma.EnrollmentCreateOrConnectWithoutModuleCompletionsInput
+  connect?: Prisma.EnrollmentWhereUniqueInput
+}
+
+export type EnrollmentUpdateOneRequiredWithoutModuleCompletionsNestedInput = {
+  create?: Prisma.XOR<Prisma.EnrollmentCreateWithoutModuleCompletionsInput, Prisma.EnrollmentUncheckedCreateWithoutModuleCompletionsInput>
+  connectOrCreate?: Prisma.EnrollmentCreateOrConnectWithoutModuleCompletionsInput
+  upsert?: Prisma.EnrollmentUpsertWithoutModuleCompletionsInput
+  connect?: Prisma.EnrollmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EnrollmentUpdateToOneWithWhereWithoutModuleCompletionsInput, Prisma.EnrollmentUpdateWithoutModuleCompletionsInput>, Prisma.EnrollmentUncheckedUpdateWithoutModuleCompletionsInput>
+}
+
 export type EnrollmentCreateWithoutUserInput = {
   id?: string
   enrolledAt?: Date | string
@@ -508,6 +529,7 @@ export type EnrollmentCreateWithoutUserInput = {
   badgeAwardedAt?: Date | string | null
   badge: Prisma.BadgeCreateNestedOneWithoutEnrollmentsInput
   activityProgress?: Prisma.ActivityProgressCreateNestedManyWithoutEnrollmentInput
+  moduleCompletions?: Prisma.ModuleCompletionCreateNestedManyWithoutEnrollmentInput
 }
 
 export type EnrollmentUncheckedCreateWithoutUserInput = {
@@ -517,6 +539,7 @@ export type EnrollmentUncheckedCreateWithoutUserInput = {
   progressPct?: number
   badgeAwardedAt?: Date | string | null
   activityProgress?: Prisma.ActivityProgressUncheckedCreateNestedManyWithoutEnrollmentInput
+  moduleCompletions?: Prisma.ModuleCompletionUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type EnrollmentCreateOrConnectWithoutUserInput = {
@@ -564,6 +587,7 @@ export type EnrollmentCreateWithoutBadgeInput = {
   badgeAwardedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutEnrollmentsInput
   activityProgress?: Prisma.ActivityProgressCreateNestedManyWithoutEnrollmentInput
+  moduleCompletions?: Prisma.ModuleCompletionCreateNestedManyWithoutEnrollmentInput
 }
 
 export type EnrollmentUncheckedCreateWithoutBadgeInput = {
@@ -573,6 +597,7 @@ export type EnrollmentUncheckedCreateWithoutBadgeInput = {
   progressPct?: number
   badgeAwardedAt?: Date | string | null
   activityProgress?: Prisma.ActivityProgressUncheckedCreateNestedManyWithoutEnrollmentInput
+  moduleCompletions?: Prisma.ModuleCompletionUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type EnrollmentCreateOrConnectWithoutBadgeInput = {
@@ -608,6 +633,7 @@ export type EnrollmentCreateWithoutActivityProgressInput = {
   badgeAwardedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutEnrollmentsInput
   badge: Prisma.BadgeCreateNestedOneWithoutEnrollmentsInput
+  moduleCompletions?: Prisma.ModuleCompletionCreateNestedManyWithoutEnrollmentInput
 }
 
 export type EnrollmentUncheckedCreateWithoutActivityProgressInput = {
@@ -617,6 +643,7 @@ export type EnrollmentUncheckedCreateWithoutActivityProgressInput = {
   enrolledAt?: Date | string
   progressPct?: number
   badgeAwardedAt?: Date | string | null
+  moduleCompletions?: Prisma.ModuleCompletionUncheckedCreateNestedManyWithoutEnrollmentInput
 }
 
 export type EnrollmentCreateOrConnectWithoutActivityProgressInput = {
@@ -642,6 +669,7 @@ export type EnrollmentUpdateWithoutActivityProgressInput = {
   badgeAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutEnrollmentsNestedInput
   badge?: Prisma.BadgeUpdateOneRequiredWithoutEnrollmentsNestedInput
+  moduleCompletions?: Prisma.ModuleCompletionUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateWithoutActivityProgressInput = {
@@ -651,6 +679,63 @@ export type EnrollmentUncheckedUpdateWithoutActivityProgressInput = {
   enrolledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   progressPct?: Prisma.IntFieldUpdateOperationsInput | number
   badgeAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  moduleCompletions?: Prisma.ModuleCompletionUncheckedUpdateManyWithoutEnrollmentNestedInput
+}
+
+export type EnrollmentCreateWithoutModuleCompletionsInput = {
+  id?: string
+  enrolledAt?: Date | string
+  progressPct?: number
+  badgeAwardedAt?: Date | string | null
+  user: Prisma.UserCreateNestedOneWithoutEnrollmentsInput
+  badge: Prisma.BadgeCreateNestedOneWithoutEnrollmentsInput
+  activityProgress?: Prisma.ActivityProgressCreateNestedManyWithoutEnrollmentInput
+}
+
+export type EnrollmentUncheckedCreateWithoutModuleCompletionsInput = {
+  id?: string
+  userId: string
+  badgeId: string
+  enrolledAt?: Date | string
+  progressPct?: number
+  badgeAwardedAt?: Date | string | null
+  activityProgress?: Prisma.ActivityProgressUncheckedCreateNestedManyWithoutEnrollmentInput
+}
+
+export type EnrollmentCreateOrConnectWithoutModuleCompletionsInput = {
+  where: Prisma.EnrollmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.EnrollmentCreateWithoutModuleCompletionsInput, Prisma.EnrollmentUncheckedCreateWithoutModuleCompletionsInput>
+}
+
+export type EnrollmentUpsertWithoutModuleCompletionsInput = {
+  update: Prisma.XOR<Prisma.EnrollmentUpdateWithoutModuleCompletionsInput, Prisma.EnrollmentUncheckedUpdateWithoutModuleCompletionsInput>
+  create: Prisma.XOR<Prisma.EnrollmentCreateWithoutModuleCompletionsInput, Prisma.EnrollmentUncheckedCreateWithoutModuleCompletionsInput>
+  where?: Prisma.EnrollmentWhereInput
+}
+
+export type EnrollmentUpdateToOneWithWhereWithoutModuleCompletionsInput = {
+  where?: Prisma.EnrollmentWhereInput
+  data: Prisma.XOR<Prisma.EnrollmentUpdateWithoutModuleCompletionsInput, Prisma.EnrollmentUncheckedUpdateWithoutModuleCompletionsInput>
+}
+
+export type EnrollmentUpdateWithoutModuleCompletionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  enrolledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  progressPct?: Prisma.IntFieldUpdateOperationsInput | number
+  badgeAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutEnrollmentsNestedInput
+  badge?: Prisma.BadgeUpdateOneRequiredWithoutEnrollmentsNestedInput
+  activityProgress?: Prisma.ActivityProgressUpdateManyWithoutEnrollmentNestedInput
+}
+
+export type EnrollmentUncheckedUpdateWithoutModuleCompletionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  badgeId?: Prisma.StringFieldUpdateOperationsInput | string
+  enrolledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  progressPct?: Prisma.IntFieldUpdateOperationsInput | number
+  badgeAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activityProgress?: Prisma.ActivityProgressUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type EnrollmentCreateManyUserInput = {
@@ -668,6 +753,7 @@ export type EnrollmentUpdateWithoutUserInput = {
   badgeAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   badge?: Prisma.BadgeUpdateOneRequiredWithoutEnrollmentsNestedInput
   activityProgress?: Prisma.ActivityProgressUpdateManyWithoutEnrollmentNestedInput
+  moduleCompletions?: Prisma.ModuleCompletionUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateWithoutUserInput = {
@@ -677,6 +763,7 @@ export type EnrollmentUncheckedUpdateWithoutUserInput = {
   progressPct?: Prisma.IntFieldUpdateOperationsInput | number
   badgeAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activityProgress?: Prisma.ActivityProgressUncheckedUpdateManyWithoutEnrollmentNestedInput
+  moduleCompletions?: Prisma.ModuleCompletionUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateManyWithoutUserInput = {
@@ -702,6 +789,7 @@ export type EnrollmentUpdateWithoutBadgeInput = {
   badgeAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutEnrollmentsNestedInput
   activityProgress?: Prisma.ActivityProgressUpdateManyWithoutEnrollmentNestedInput
+  moduleCompletions?: Prisma.ModuleCompletionUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateWithoutBadgeInput = {
@@ -711,6 +799,7 @@ export type EnrollmentUncheckedUpdateWithoutBadgeInput = {
   progressPct?: Prisma.IntFieldUpdateOperationsInput | number
   badgeAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activityProgress?: Prisma.ActivityProgressUncheckedUpdateManyWithoutEnrollmentNestedInput
+  moduleCompletions?: Prisma.ModuleCompletionUncheckedUpdateManyWithoutEnrollmentNestedInput
 }
 
 export type EnrollmentUncheckedUpdateManyWithoutBadgeInput = {
@@ -728,10 +817,12 @@ export type EnrollmentUncheckedUpdateManyWithoutBadgeInput = {
 
 export type EnrollmentCountOutputType = {
   activityProgress: number
+  moduleCompletions: number
 }
 
 export type EnrollmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   activityProgress?: boolean | EnrollmentCountOutputTypeCountActivityProgressArgs
+  moduleCompletions?: boolean | EnrollmentCountOutputTypeCountModuleCompletionsArgs
 }
 
 /**
@@ -751,6 +842,13 @@ export type EnrollmentCountOutputTypeCountActivityProgressArgs<ExtArgs extends r
   where?: Prisma.ActivityProgressWhereInput
 }
 
+/**
+ * EnrollmentCountOutputType without action
+ */
+export type EnrollmentCountOutputTypeCountModuleCompletionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ModuleCompletionWhereInput
+}
+
 
 export type EnrollmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -762,6 +860,7 @@ export type EnrollmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   badge?: boolean | Prisma.BadgeDefaultArgs<ExtArgs>
   activityProgress?: boolean | Prisma.Enrollment$activityProgressArgs<ExtArgs>
+  moduleCompletions?: boolean | Prisma.Enrollment$moduleCompletionsArgs<ExtArgs>
   _count?: boolean | Prisma.EnrollmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["enrollment"]>
 
@@ -801,6 +900,7 @@ export type EnrollmentInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   badge?: boolean | Prisma.BadgeDefaultArgs<ExtArgs>
   activityProgress?: boolean | Prisma.Enrollment$activityProgressArgs<ExtArgs>
+  moduleCompletions?: boolean | Prisma.Enrollment$moduleCompletionsArgs<ExtArgs>
   _count?: boolean | Prisma.EnrollmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type EnrollmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -818,6 +918,7 @@ export type $EnrollmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     user: Prisma.$UserPayload<ExtArgs>
     badge: Prisma.$BadgePayload<ExtArgs>
     activityProgress: Prisma.$ActivityProgressPayload<ExtArgs>[]
+    moduleCompletions: Prisma.$ModuleCompletionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1223,6 +1324,7 @@ export interface Prisma__EnrollmentClient<T, Null = never, ExtArgs extends runti
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   badge<T extends Prisma.BadgeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BadgeDefaultArgs<ExtArgs>>): Prisma.Prisma__BadgeClient<runtime.Types.Result.GetResult<Prisma.$BadgePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   activityProgress<T extends Prisma.Enrollment$activityProgressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Enrollment$activityProgressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  moduleCompletions<T extends Prisma.Enrollment$moduleCompletionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Enrollment$moduleCompletionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModuleCompletionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1680,6 +1782,30 @@ export type Enrollment$activityProgressArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.ActivityProgressScalarFieldEnum | Prisma.ActivityProgressScalarFieldEnum[]
+}
+
+/**
+ * Enrollment.moduleCompletions
+ */
+export type Enrollment$moduleCompletionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ModuleCompletion
+   */
+  select?: Prisma.ModuleCompletionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ModuleCompletion
+   */
+  omit?: Prisma.ModuleCompletionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ModuleCompletionInclude<ExtArgs> | null
+  where?: Prisma.ModuleCompletionWhereInput
+  orderBy?: Prisma.ModuleCompletionOrderByWithRelationInput | Prisma.ModuleCompletionOrderByWithRelationInput[]
+  cursor?: Prisma.ModuleCompletionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ModuleCompletionScalarFieldEnum | Prisma.ModuleCompletionScalarFieldEnum[]
 }
 
 /**

@@ -23,6 +23,25 @@ export class LearningModulesService {
     });
     if (!module) throw new NotFoundException('Module introuvable');
     await this.enrollments.exigerInscription(user, module.badgeId);
-    return module;
+
+    const enrollment = await this.prisma.enrollment.findUnique({
+      where: {
+        userId_badgeId: { userId: user.id, badgeId: module.badgeId },
+      },
+      select: { id: true },
+    });
+    const completion = enrollment
+      ? await this.prisma.moduleCompletion.findUnique({
+          where: {
+            enrollmentId_moduleId: {
+              enrollmentId: enrollment.id,
+              moduleId: module.id,
+            },
+          },
+          select: { completedAt: true },
+        })
+      : null;
+
+    return { ...module, completedAt: completion?.completedAt ?? null };
   }
 }

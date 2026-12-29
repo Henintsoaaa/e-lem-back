@@ -11,12 +11,14 @@ enum ConsentStatus {
   EN_ATTENTE
   ACCORDE
   RETIRE
+
   @@map("consent_status")
 }
 
 enum AuthTokenType {
   ACTIVATION
   REINITIALISATION
+
   @@map("auth_token_type")
 }
 
@@ -24,6 +26,7 @@ enum BadgeStatus {
   BROUILLON
   PUBLIE
   ARCHIVE
+
   @@map("badge_status")
 }
 
@@ -33,6 +36,7 @@ enum ActivityType {
   FICHIER
   DEFI
   LECTURE
+
   @@map("activity_type")
 }
 
@@ -41,12 +45,14 @@ enum ProofType {
   PHOTO
   DOCUMENT
   AUCUNE
+
   @@map("proof_type")
 }
 
 enum ValidationMode {
   AUTO
   MANUELLE
+
   @@map("validation_mode")
 }
 
@@ -57,6 +63,7 @@ enum ResourceType {
   AUDIO
   CARTE
   DOCUMENT
+
   @@map("resource_type")
 }
 
@@ -64,6 +71,7 @@ enum QuestionType {
   QCM
   VRAI_FAUX
   OUVERTE
+
   @@map("question_type")
 }
 
@@ -76,6 +84,7 @@ enum ActivityProgressStatus {
   A_CORRIGER
   TERMINEE
   VERROUILLEE
+
   @@map("activity_progress_status")
 }
 
@@ -83,6 +92,7 @@ enum ValidationDecision {
   VALIDEE
   A_CORRIGER
   REFUSEE
+
   @@map("validation_decision")
 }
 
@@ -90,6 +100,7 @@ enum SourceImportStatus {
   IMPORTE
   A_VERIFIER
   VALIDE
+
   @@map("source_import_status")
 }
 
@@ -103,27 +114,27 @@ model Role {
 }
 
 model User {
-  id             String   @id @default(uuid()) @db.Uuid
-  roleId         String   @map("role_id") @db.Uuid
-  email          String   @unique @db.VarChar(254)
-  passwordHash   String   @map("password_hash") @db.VarChar(255)
-  firstName      String   @map("first_name") @db.VarChar(100)
-  lastName       String   @map("last_name") @db.VarChar(100)
-  birthDate      DateTime? @map("birth_date") @db.Date
-  region         String?  @db.VarChar(120)
-  language       String   @default("fr") @db.VarChar(5)
-  active         Boolean  @default(true)
-  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  id           String    @id @default(uuid()) @db.Uuid
+  roleId       String    @map("role_id") @db.Uuid
+  email        String    @unique @db.VarChar(254)
+  passwordHash String    @map("password_hash") @db.VarChar(255)
+  firstName    String    @map("first_name") @db.VarChar(100)
+  lastName     String    @map("last_name") @db.VarChar(100)
+  birthDate    DateTime? @map("birth_date") @db.Date
+  region       String?   @db.VarChar(120)
+  language     String    @default("fr") @db.VarChar(5)
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  role                 Role                  @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  role                 Role              @relation(fields: [roleId], references: [id], onDelete: Restrict)
   parentalConsents     ParentalConsent[]
   authTokens           AuthToken[]
   enrollments          Enrollment[]
   notifications        Notification[]
   auditLogs            AuditLog[]
-  validationsPerformed Validation[]           @relation("ValidationActor")
-  uploadedDocuments    SourceDocument[]       @relation("SourceUploader")
+  validationsPerformed Validation[]      @relation("ValidationActor")
+  uploadedDocuments    SourceDocument[]  @relation("SourceUploader")
 
   @@index([roleId])
   @@index([active])
@@ -131,11 +142,11 @@ model User {
 }
 
 model ParentalConsent {
-  id         String        @id @default(uuid()) @db.Uuid
-  userId     String        @map("user_id") @db.Uuid
-  status     ConsentStatus @default(EN_ATTENTE)
-  decidedAt  DateTime?     @map("decided_at") @db.Timestamptz(3)
-  createdAt  DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  id        String        @id @default(uuid()) @db.Uuid
+  userId    String        @map("user_id") @db.Uuid
+  status    ConsentStatus @default(EN_ATTENTE)
+  decidedAt DateTime?     @map("decided_at") @db.Timestamptz(3)
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -144,13 +155,13 @@ model ParentalConsent {
 }
 
 model AuthToken {
-  id         String        @id @default(uuid()) @db.Uuid
-  userId     String        @map("user_id") @db.Uuid
-  type       AuthTokenType
-  tokenHash  String        @unique @map("token_hash") @db.VarChar(255)
-  expiresAt  DateTime      @map("expires_at") @db.Timestamptz(3)
-  usedAt     DateTime?     @map("used_at") @db.Timestamptz(3)
-  createdAt  DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  id        String        @id @default(uuid()) @db.Uuid
+  userId    String        @map("user_id") @db.Uuid
+  type      AuthTokenType
+  tokenHash String        @unique @map("token_hash") @db.VarChar(255)
+  expiresAt DateTime      @map("expires_at") @db.Timestamptz(3)
+  usedAt    DateTime?     @map("used_at") @db.Timestamptz(3)
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -160,32 +171,32 @@ model AuthToken {
 }
 
 model Badge {
-  id                 String      @id @default(uuid()) @db.Uuid
-  code               String      @unique @db.VarChar(40)
-  titleI18n          Json        @map("title_i18n") @db.JsonB
-  descriptionI18n    Json?       @map("description_i18n") @db.JsonB
-  imageKey           String?     @map("image_key") @db.VarChar(500)
-  status             BadgeStatus @default(BROUILLON)
-  createdAt          DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt          DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+  id              String      @id @default(uuid()) @db.Uuid
+  code            String      @unique @db.VarChar(40)
+  titleI18n       Json        @map("title_i18n") @db.JsonB
+  descriptionI18n Json?       @map("description_i18n") @db.JsonB
+  imageKey        String?     @map("image_key") @db.VarChar(500)
+  status          BadgeStatus @default(BROUILLON)
+  createdAt       DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  competencies  Competency[]
-  modules       LearningModule[]
-  enrollments   Enrollment[]
+  competencies    Competency[]
+  modules         LearningModule[]
+  enrollments     Enrollment[]
   sourceDocuments SourceDocument[]
 
   @@map("badges")
 }
 
 model Competency {
-  id          String @id @default(uuid()) @db.Uuid
-  badgeId     String @map("badge_id") @db.Uuid
-  titleI18n   Json   @map("title_i18n") @db.JsonB
-  order       Int    @default(0)
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  id        String   @id @default(uuid()) @db.Uuid
+  badgeId   String   @map("badge_id") @db.Uuid
+  titleI18n Json     @map("title_i18n") @db.JsonB
+  order     Int      @default(0)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
-  badge              Badge                @relation(fields: [badgeId], references: [id], onDelete: Restrict)
-  activityLinks      ActivityCompetency[]
+  badge         Badge                @relation(fields: [badgeId], references: [id], onDelete: Restrict)
+  activityLinks ActivityCompetency[]
 
   @@unique([badgeId, order])
   @@index([badgeId])
@@ -201,8 +212,9 @@ model LearningModule {
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  badge      Badge     @relation(fields: [badgeId], references: [id], onDelete: Restrict)
-  activities Activity[]
+  badge       Badge              @relation(fields: [badgeId], references: [id], onDelete: Restrict)
+  activities  Activity[]
+  completions ModuleCompletion[]
 
   @@unique([badgeId, order])
   @@index([badgeId])
@@ -210,13 +222,13 @@ model LearningModule {
 }
 
 model SourceDocument {
-  id           String            @id @default(uuid()) @db.Uuid
-  badgeId      String            @map("badge_id") @db.Uuid
-  uploadedById String            @map("uploaded_by_id") @db.Uuid
-  fileKey      String            @map("file_key") @db.VarChar(500)
+  id           String             @id @default(uuid()) @db.Uuid
+  badgeId      String             @map("badge_id") @db.Uuid
+  uploadedById String             @map("uploaded_by_id") @db.Uuid
+  fileKey      String             @map("file_key") @db.VarChar(500)
   importStatus SourceImportStatus @default(IMPORTE) @map("import_status")
-  originalName String?           @map("original_name") @db.VarChar(255)
-  createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  originalName String?            @map("original_name") @db.VarChar(255)
+  createdAt    DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
 
   badge      Badge      @relation(fields: [badgeId], references: [id], onDelete: Restrict)
   uploadedBy User       @relation("SourceUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
@@ -260,7 +272,7 @@ model Activity {
 }
 
 model ActivityCompetency {
-  activityId  String @map("activity_id") @db.Uuid
+  activityId   String @map("activity_id") @db.Uuid
   competencyId String @map("competency_id") @db.Uuid
 
   activity   Activity   @relation(fields: [activityId], references: [id], onDelete: Cascade)
@@ -289,12 +301,12 @@ model Resource {
 }
 
 model Question {
-  id           String       @id @default(uuid()) @db.Uuid
-  activityId   String       @map("activity_id") @db.Uuid
-  type         QuestionType
-  statementI18n Json        @map("statement_i18n") @db.JsonB
-  points       Int          @default(1)
-  order        Int          @default(0)
+  id            String       @id @default(uuid()) @db.Uuid
+  activityId    String       @map("activity_id") @db.Uuid
+  type          QuestionType
+  statementI18n Json         @map("statement_i18n") @db.JsonB
+  points        Int          @default(1)
+  order         Int          @default(0)
 
   activity  Activity   @relation(fields: [activityId], references: [id], onDelete: Cascade)
   choices   Choice[]
@@ -306,11 +318,11 @@ model Question {
 }
 
 model Choice {
-  id          String  @id @default(uuid()) @db.Uuid
-  questionId  String  @map("question_id") @db.Uuid
-  textI18n    Json    @map("text_i18n") @db.JsonB
-  correct     Boolean @default(false)
-  order       Int     @default(0)
+  id         String  @id @default(uuid()) @db.Uuid
+  questionId String  @map("question_id") @db.Uuid
+  textI18n   Json    @map("text_i18n") @db.JsonB
+  correct    Boolean @default(false)
+  order      Int     @default(0)
 
   question  Question   @relation(fields: [questionId], references: [id], onDelete: Cascade)
   responses Response[]
@@ -321,16 +333,17 @@ model Choice {
 }
 
 model Enrollment {
-  id             String   @id @default(uuid()) @db.Uuid
-  userId         String   @map("user_id") @db.Uuid
-  badgeId        String   @map("badge_id") @db.Uuid
-  enrolledAt     DateTime @default(now()) @map("enrolled_at") @db.Timestamptz(3)
-  progressPct    Int      @default(0) @map("progress_pct")
+  id             String    @id @default(uuid()) @db.Uuid
+  userId         String    @map("user_id") @db.Uuid
+  badgeId        String    @map("badge_id") @db.Uuid
+  enrolledAt     DateTime  @default(now()) @map("enrolled_at") @db.Timestamptz(3)
+  progressPct    Int       @default(0) @map("progress_pct")
   badgeAwardedAt DateTime? @map("badge_awarded_at") @db.Timestamptz(3)
 
   user              User               @relation(fields: [userId], references: [id], onDelete: Restrict)
   badge             Badge              @relation(fields: [badgeId], references: [id], onDelete: Restrict)
   activityProgress  ActivityProgress[]
+  moduleCompletions ModuleCompletion[]
 
   @@unique([userId, badgeId])
   @@index([badgeId])
@@ -355,13 +368,27 @@ model ActivityProgress {
   @@map("activity_progress")
 }
 
+model ModuleCompletion {
+  id           String   @id @default(uuid()) @db.Uuid
+  enrollmentId String   @map("enrollment_id") @db.Uuid
+  moduleId     String   @map("module_id") @db.Uuid
+  completedAt  DateTime @default(now()) @map("completed_at") @db.Timestamptz(3)
+
+  enrollment Enrollment     @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  module     LearningModule @relation(fields: [moduleId], references: [id], onDelete: Restrict)
+
+  @@unique([enrollmentId, moduleId])
+  @@index([moduleId])
+  @@map("module_completions")
+}
+
 model Attempt {
-  id                 String   @id @default(uuid()) @db.Uuid
-  activityProgressId String   @map("activity_progress_id") @db.Uuid
+  id                 String    @id @default(uuid()) @db.Uuid
+  activityProgressId String    @map("activity_progress_id") @db.Uuid
   number             Int
   score              Int?
   submittedAt        DateTime? @map("submitted_at") @db.Timestamptz(3)
-  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
 
   activityProgress ActivityProgress @relation(fields: [activityProgressId], references: [id], onDelete: Cascade)
   responses        Response[]
@@ -374,17 +401,17 @@ model Attempt {
 }
 
 model Response {
-  id          String  @id @default(uuid()) @db.Uuid
-  attemptId   String  @map("attempt_id") @db.Uuid
-  questionId  String? @map("question_id") @db.Uuid
-  choiceId    String? @map("choice_id") @db.Uuid
-  text        String? @db.Text
-  data        Json?   @db.JsonB
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  id         String   @id @default(uuid()) @db.Uuid
+  attemptId  String   @map("attempt_id") @db.Uuid
+  questionId String?  @map("question_id") @db.Uuid
+  choiceId   String?  @map("choice_id") @db.Uuid
+  text       String?  @db.Text
+  data       Json?    @db.JsonB
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
-  attempt       Attempt   @relation(fields: [attemptId], references: [id], onDelete: Cascade)
-  question      Question? @relation(fields: [questionId], references: [id], onDelete: SetNull)
-  selectedChoice Choice?  @relation(fields: [choiceId], references: [id], onDelete: SetNull)
+  attempt        Attempt   @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question       Question? @relation(fields: [questionId], references: [id], onDelete: SetNull)
+  selectedChoice Choice?   @relation(fields: [choiceId], references: [id], onDelete: SetNull)
 
   @@index([attemptId])
   @@index([questionId])
@@ -393,13 +420,13 @@ model Response {
 }
 
 model Proof {
-  id          String   @id @default(uuid()) @db.Uuid
-  attemptId   String   @map("attempt_id") @db.Uuid
-  fileKey     String   @map("file_key") @db.VarChar(500)
-  mimeType    String   @map("mime_type") @db.VarChar(120)
-  sizeBytes   BigInt   @map("size_bytes")
-  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(3)
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  id        String    @id @default(uuid()) @db.Uuid
+  attemptId String    @map("attempt_id") @db.Uuid
+  fileKey   String    @map("file_key") @db.VarChar(500)
+  mimeType  String    @map("mime_type") @db.VarChar(120)
+  sizeBytes BigInt    @map("size_bytes")
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
 
   attempt Attempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
 
@@ -415,8 +442,8 @@ model Validation {
   comment     String?            @db.Text
   decidedAt   DateTime           @default(now()) @map("decided_at") @db.Timestamptz(3)
 
-  attempt   Attempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
-  validator User    @relation("ValidationActor", fields: [validatorId], references: [id], onDelete: Restrict)
+  attempt       Attempt        @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  validator     User           @relation("ValidationActor", fields: [validatorId], references: [id], onDelete: Restrict)
   notifications Notification[]
 
   @@index([attemptId, decidedAt])
@@ -425,12 +452,12 @@ model Validation {
 }
 
 model Notification {
-  id           String   @id @default(uuid()) @db.Uuid
-  userId       String   @map("user_id") @db.Uuid
-  validationId String?  @map("validation_id") @db.Uuid
-  message      String   @db.Text
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  validationId String?   @map("validation_id") @db.Uuid
+  message      String    @db.Text
   readAt       DateTime? @map("read_at") @db.Timestamptz(3)
-  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
 
   user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   validation Validation? @relation(fields: [validationId], references: [id], onDelete: SetNull)
@@ -440,12 +467,12 @@ model Notification {
 }
 
 model AuditLog {
-  id         String   @id @default(uuid()) @db.Uuid
-  userId     String   @map("user_id") @db.Uuid
-  action     String   @db.VarChar(120)
-  entity     String   @db.VarChar(100)
-  entityId   String   @map("entity_id") @db.Uuid
-  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  action    String   @db.VarChar(120)
+  entity    String   @db.VarChar(100)
+  entityId  String   @map("entity_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   user User @relation(fields: [userId], references: [id], onDelete: Restrict)
 

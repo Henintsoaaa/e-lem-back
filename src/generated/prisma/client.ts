@@ -115,6 +115,11 @@ export type Enrollment = Prisma.EnrollmentModel
  */
 export type ActivityProgress = Prisma.ActivityProgressModel
 /**
+ * Model ModuleCompletion
+ * 
+ */
+export type ModuleCompletion = Prisma.ModuleCompletionModel
+/**
  * Model Attempt
  * 
  */

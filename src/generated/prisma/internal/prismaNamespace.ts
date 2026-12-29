@@ -412,6 +412,7 @@ export const ModelName = {
   Choice: 'Choice',
   Enrollment: 'Enrollment',
   ActivityProgress: 'ActivityProgress',
+  ModuleCompletion: 'ModuleCompletion',
   Attempt: 'Attempt',
   Response: 'Response',
   Proof: 'Proof',
@@ -433,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "role" | "user" | "parentalConsent" | "authToken" | "badge" | "competency" | "learningModule" | "sourceDocument" | "activity" | "activityCompetency" | "resource" | "question" | "choice" | "enrollment" | "activityProgress" | "attempt" | "response" | "proof" | "validation" | "notification" | "auditLog"
+    modelProps: "role" | "user" | "parentalConsent" | "authToken" | "badge" | "competency" | "learningModule" | "sourceDocument" | "activity" | "activityCompetency" | "resource" | "question" | "choice" | "enrollment" | "activityProgress" | "moduleCompletion" | "attempt" | "response" | "proof" | "validation" | "notification" | "auditLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1547,6 +1548,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ModuleCompletion: {
+      payload: Prisma.$ModuleCompletionPayload<ExtArgs>
+      fields: Prisma.ModuleCompletionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ModuleCompletionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuleCompletionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ModuleCompletionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuleCompletionPayload>
+        }
+        findFirst: {
+          args: Prisma.ModuleCompletionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuleCompletionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ModuleCompletionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuleCompletionPayload>
+        }
+        findMany: {
+          args: Prisma.ModuleCompletionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuleCompletionPayload>[]
+        }
+        create: {
+          args: Prisma.ModuleCompletionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuleCompletionPayload>
+        }
+        createMany: {
+          args: Prisma.ModuleCompletionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ModuleCompletionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuleCompletionPayload>[]
+        }
+        delete: {
+          args: Prisma.ModuleCompletionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuleCompletionPayload>
+        }
+        update: {
+          args: Prisma.ModuleCompletionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuleCompletionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ModuleCompletionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ModuleCompletionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ModuleCompletionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuleCompletionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ModuleCompletionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModuleCompletionPayload>
+        }
+        aggregate: {
+          args: Prisma.ModuleCompletionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateModuleCompletion>
+        }
+        groupBy: {
+          args: Prisma.ModuleCompletionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModuleCompletionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ModuleCompletionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModuleCompletionCountAggregateOutputType> | number
+        }
+      }
+    }
     Attempt: {
       payload: Prisma.$AttemptPayload<ExtArgs>
       fields: Prisma.AttemptFieldRefs
@@ -2225,6 +2300,16 @@ export const ActivityProgressScalarFieldEnum = {
 export type ActivityProgressScalarFieldEnum = (typeof ActivityProgressScalarFieldEnum)[keyof typeof ActivityProgressScalarFieldEnum]
 
 
+export const ModuleCompletionScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  moduleId: 'moduleId',
+  completedAt: 'completedAt'
+} as const
+
+export type ModuleCompletionScalarFieldEnum = (typeof ModuleCompletionScalarFieldEnum)[keyof typeof ModuleCompletionScalarFieldEnum]
+
+
 export const AttemptScalarFieldEnum = {
   id: 'id',
   activityProgressId: 'activityProgressId',
@@ -2763,6 +2848,7 @@ export type GlobalOmitConfig = {
   choice?: Prisma.ChoiceOmit
   enrollment?: Prisma.EnrollmentOmit
   activityProgress?: Prisma.ActivityProgressOmit
+  moduleCompletion?: Prisma.ModuleCompletionOmit
   attempt?: Prisma.AttemptOmit
   response?: Prisma.ResponseOmit
   proof?: Prisma.ProofOmit

@@ -66,6 +66,7 @@ export const ModelName = {
   Choice: 'Choice',
   Enrollment: 'Enrollment',
   ActivityProgress: 'ActivityProgress',
+  ModuleCompletion: 'ModuleCompletion',
   Attempt: 'Attempt',
   Response: 'Response',
   Proof: 'Proof',
@@ -283,6 +284,16 @@ export const ActivityProgressScalarFieldEnum = {
 } as const
 
 export type ActivityProgressScalarFieldEnum = (typeof ActivityProgressScalarFieldEnum)[keyof typeof ActivityProgressScalarFieldEnum]
+
+
+export const ModuleCompletionScalarFieldEnum = {
+  id: 'id',
+  enrollmentId: 'enrollmentId',
+  moduleId: 'moduleId',
+  completedAt: 'completedAt'
+} as const
+
+export type ModuleCompletionScalarFieldEnum = (typeof ModuleCompletionScalarFieldEnum)[keyof typeof ModuleCompletionScalarFieldEnum]
 
 
 export const AttemptScalarFieldEnum = {
