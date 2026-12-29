@@ -444,7 +444,319 @@ async function main() {
       });
     }
   }
-  console.log('Seed terminé : FBM, séance 1 et quiz de révision');
+
+  const seance2 = {
+    titleI18n: fr('Séance 2 – Remettre en question les médias'),
+    keyMessageI18n: fr(
+      'Les médias peuvent diffuser des normes de beauté qui nous poussent à vouloir changer notre apparence. Nous pouvons apprendre à les reconnaître et à les contester.',
+    ),
+  };
+  const module2 = await prisma.learningModule.upsert({
+    where: { badgeId_order: { badgeId: badge.id, order: 2 } },
+    update: seance2,
+    create: { badgeId: badge.id, order: 2, ...seance2 },
+  });
+
+  const activitesSeance2 = [
+    {
+      legacyTitles: ['Folie médiatique'],
+      order: 1,
+      type: 'LECTURE' as const,
+      titleI18n: fr('Folie médiatique'),
+      objectiveI18n: fr(
+        'Identifier les façons dont les médias diffusent des normes de beauté problématiques.',
+      ),
+      instructionI18n: fr(
+        'Observe chaque carte en équipe. Identifie les images retouchées, le manque de diversité, les comparaisons trompeuses et les fausses promesses. Prépare ensuite un argumentaire de 30 secondes pour expliquer pourquoi le message est néfaste et comment le contester.',
+      ),
+      durationMinutes: 15,
+      privateResponse: false,
+      configuration: {
+        format: 'Cartes illustrées à analyser en paires',
+        consigneTemps:
+          'Quelques minutes pour observer, puis 30 secondes pour présenter',
+        cartes: [
+          {
+            titre: 'Selfie filtré',
+            avantApres:
+              'Un visage est modifié par un filtre : peau plus lisse, traits symétriques, yeux agrandis et couleurs transformées.',
+            questions: [
+              'Cette image est-elle réaliste pour la plupart des gens ?',
+              'Que cherche-t-elle à nous faire croire ?',
+            ],
+          },
+          {
+            titre: 'Célébrité qui vend un produit',
+            avantApres:
+              'Une célébrité associe son succès ou son bonheur à un produit de beauté.',
+            questions: [
+              'L’association entre produit et réussite est-elle prouvée ?',
+              'Quelle fausse promesse peut-on reconnaître ?',
+            ],
+          },
+          {
+            titre: 'Mannequins peu diversifiés',
+            avantApres:
+              'La majorité des personnes représentées ont une morphologie mince et une peau très claire.',
+            questions: [
+              'Qui est invisible dans cette représentation ?',
+              'Pourquoi cette absence peut-elle être nuisible ?',
+            ],
+          },
+          {
+            titre: 'Silhouette retouchée',
+            avantApres:
+              'Une photo publicitaire a aminci la silhouette et supprimé les marques naturelles du corps.',
+            questions: [
+              'La photo montre-t-elle un corps réel ?',
+              'Comment peut-on demander « qu’essaie-t-elle vraiment de me dire ? »',
+            ],
+          },
+        ],
+        formulationDeFin:
+          'Essayer de se conformer aux normes de beauté que l’on voit dans les médias est néfaste et n’en vaut pas la peine car...',
+        pisteDeContestations: [
+          'Cette photo n’est pas réelle : elle a été lourdement retouchée.',
+          'Cette représentation manque de diversité.',
+          'La publicité fait une fausse promesse pour nous faire acheter un produit.',
+          'Mon apparence ne détermine pas ma valeur, mon bonheur ou mon succès.',
+        ],
+      },
+    },
+    {
+      legacyTitles: ['Réflexion – Créer une publicité positive'],
+      order: 2,
+      type: 'TEXTE' as const,
+      titleI18n: fr('Réflexion – Créer une publicité positive'),
+      objectiveI18n: fr(
+        'Transformer une réflexion sur les médias en message positif pour soutenir la confiance en son corps.',
+      ),
+      instructionI18n: fr(
+        'Dans ton journal numérique LEM, note la chose la plus importante que tu as appris. Puis utilise un éditeur de création pour réaliser une publicité positive : valorise plusieurs morphologies, évite les promesses trompeuses et utilise un message encourageant.',
+      ),
+      durationMinutes: 15,
+      privateResponse: true,
+      proofType: 'TEXTE' as const,
+      configuration: {
+        journal:
+          'Écris une réflexion personnelle sur ce que tu veux retenir de la séance.',
+        creation: {
+          titrePossible: 'Tu suffis comme tu es',
+          elementsAttendus: [
+            'Une représentation variée des corps et des apparences',
+            'Un message positif sur la confiance en soi',
+            'Aucun produit présenté comme solution à la valeur personnelle',
+            'Une mention du fait que les images peuvent être retouchées',
+          ],
+          outils: ['Modèles', 'Illustrations', 'Formes', 'Couleurs', 'Texte'],
+        },
+        questionReflexion:
+          'Quelle information de cette séance te permettra désormais de prendre du recul face à une publicité ?',
+      },
+    },
+    {
+      legacyTitles: ['Quiz de fin de séance – Séance 2'],
+      order: 3,
+      type: 'QUIZ' as const,
+      titleI18n: fr('Quiz de fin de séance – Bonus numérique'),
+      objectiveI18n: fr(
+        'Réviser les notions clés de la séance 2 : médias, retouches, diversité, publicités trompeuses et recul critique.',
+      ),
+      instructionI18n: fr(
+        'Réponds aux cinq questions. Après chaque réponse, une correction est proposée et ton score peut être enregistré à la fin du quiz.',
+      ),
+      durationMinutes: 5,
+      mandatory: false,
+      privateResponse: false,
+      configuration: {
+        bonus: true,
+        nombreDeQuestions: 5,
+        feedbackAutomatiqueDisponible: true,
+      },
+    },
+  ];
+
+  const existingActivities2 = await prisma.activity.findMany({
+    where: { moduleId: module2.id },
+  });
+
+  const savedActivities2: Awaited<ReturnType<typeof prisma.activity.create>>[] =
+    [];
+  for (const activity of activitesSeance2) {
+    const { legacyTitles, order, ...data } = activity;
+    const existing = existingActivities2.find((candidate) =>
+      legacyTitles.includes((candidate.titleI18n as { fr?: string }).fr ?? ''),
+    );
+    const saved = existing
+      ? await prisma.activity.update({
+          where: { id: existing.id },
+          data: { ...data, order },
+        })
+      : await prisma.activity.create({
+          data: { ...data, moduleId: module2.id, order },
+        });
+    savedActivities2.push(saved);
+  }
+
+  const quiz2 = savedActivities2[2];
+  const quiz2Questions = [
+    {
+      statement:
+        'Quel est le problème lorsqu’une publicité présente une seule apparence comme idéale ?',
+      choices: [
+        {
+          text: 'Elle exclut les personnes qui ne ressemblent pas à cette apparence et peut nuire à leur confiance.',
+          correct: true,
+          feedback:
+            'Une norme unique rend les corps variés invisibles ou insignifiants, alors que chacun mérite de prendre sa place.',
+        },
+        {
+          text: 'Elle permet à toutes les personnes de se sentir représentées.',
+          correct: false,
+          feedback:
+            'Une seule apparence ne représente pas la diversité réelle des corps, des âges et des identités.',
+        },
+        {
+          text: 'Elle prouve qu’une apparence est universelle.',
+          correct: false,
+          feedback:
+            'Les normes de beauté changent selon les cultures et les époques ; elles ne sont pas universelles.',
+        },
+      ],
+    },
+    {
+      statement: 'Pourquoi une image retouchée peut-elle être trompeuse ?',
+      choices: [
+        {
+          text: 'Elle peut faire croire qu’un aspect physique modifié est naturel ou facile à obtenir.',
+          correct: true,
+          feedback:
+            'La retouche supprime ou modifie des détails du corps ; l’image ne montre donc pas une apparence réelle.',
+        },
+        {
+          text: 'Elle garantit que la personne est en bonne santé.',
+          correct: false,
+          feedback:
+            'Une apparence modifiée ne dit rien de la santé d’une personne.',
+        },
+        {
+          text: 'Elle montre toujours exactement la réalité.',
+          correct: false,
+          feedback:
+            'Une image peut être filtrée, éclairée, recadrée ou fortement retouchée.',
+        },
+      ],
+    },
+    {
+      statement:
+        'Pourquoi certains médias associent-ils l’apparence à la réussite ou au bonheur ?',
+      choices: [
+        {
+          text: 'Pour rendre un produit plus désirable et créer le sentiment qu’il nous aidera à être heureux ou réussi.',
+          correct: true,
+          feedback:
+            'Cette association est une technique publicitaire : elle cherche à vendre une émotion ou un produit.',
+        },
+        {
+          text: 'Pour prouver que le bonheur dépend uniquement d’un corps mince.',
+          correct: false,
+          feedback:
+            'Le bonheur ne dépend pas d’une seule morphologie et une publicité ne donne pas cette preuve.',
+        },
+        {
+          text: 'Parce que toutes les apparences garantissent le succès.',
+          correct: false,
+          feedback:
+            'Aucune apparence ne garantit la réussite ; cela dépend d’une multitude de facteurs.',
+        },
+      ],
+    },
+    {
+      statement: 'Quelle réaction permet de contester une norme de beauté ?',
+      choices: [
+        {
+          text: 'Demander qui est représenté, comment l’image a été modifiée et quelle promesse est faite.',
+          correct: true,
+          feedback:
+            'Prendre du recul consiste à examiner les choix de représentation, la retouche et l’objectif commercial du message.',
+        },
+        {
+          text: 'Essayer immédiatement de reproduire l’apparence montrée.',
+          correct: false,
+          feedback:
+            'Chercher à reproduire une image retouchée peut augmenter la pression et mener à des attentes irréalistes.',
+        },
+        {
+          text: 'Accepter sans rien remettre en question.',
+          correct: false,
+          feedback:
+            'Le contester permet de nommer les pièges des médias et de protéger sa confiance en soi.',
+        },
+      ],
+    },
+    {
+      statement:
+        'Quel message pourrait aider une personne à prendre du recul face à ces pressions ?',
+      choices: [
+        {
+          text: 'Je suffis comme je suis ; une publicité peut chercher à me faire douter pour me vendre quelque chose.',
+          correct: true,
+          feedback:
+            'Ce rappel affirme la valeur personnelle et aide à reconnaître l’objectif commercial du message.',
+        },
+        {
+          text: 'Je suis plus digne lorsque je ressemble aux personnes retouchées.',
+          correct: false,
+          feedback:
+            'La dignité ne dépend pas de la ressemblance à une image idéale et souvent irréelle.',
+        },
+        {
+          text: 'Tout ce que je vois dans les médias est nécessairement vrai.',
+          correct: false,
+          feedback:
+            'Les médias peuvent retoucher les images, sélectionner les personnes représentées et utiliser des promesses persuasives.',
+        },
+      ],
+    },
+  ];
+
+  for (const [questionIndex, questionData] of quiz2Questions.entries()) {
+    const order = questionIndex + 1;
+    const question = await prisma.question.upsert({
+      where: { activityId_order: { activityId: quiz2.id, order } },
+      update: {
+        type: 'QCM',
+        statementI18n: fr(questionData.statement),
+      },
+      create: {
+        activityId: quiz2.id,
+        order,
+        type: 'QCM',
+        statementI18n: fr(questionData.statement),
+      },
+    });
+
+    for (const [choiceIndex, choiceData] of questionData.choices.entries()) {
+      const choiceOrder = choiceIndex + 1;
+      await prisma.choice.upsert({
+        where: {
+          questionId_order: { questionId: question.id, order: choiceOrder },
+        },
+        update: {
+          textI18n: fr(choiceData.text),
+          correct: choiceData.correct,
+        },
+        create: {
+          questionId: question.id,
+          order: choiceOrder,
+          textI18n: fr(choiceData.text),
+          correct: choiceData.correct,
+        },
+      });
+    }
+  }
+
+  console.log('Seed terminé : FBM, séances 1 et 2, quiz de révision');
 }
 
 main()
