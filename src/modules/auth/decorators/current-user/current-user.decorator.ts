@@ -1,3 +1,5 @@
-import { SetMetadata } from '@nestjs/common';
-
-export const CurrentUser = (...args: string[]) => SetMetadata('current-user', args);
+import { createParamDecorator, ExecutionContext } from '@nestjs/common';
+export type AuthUser = { id: string; prenom: string; role: string };
+export const CurrentUser = createParamDecorator(
+  (_: unknown, ctx: ExecutionContext): AuthUser => ctx.switchToHttp().getRequest().user,
+);

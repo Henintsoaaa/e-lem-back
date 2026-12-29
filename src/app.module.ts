@@ -36,6 +36,8 @@ import * as Joi from 'joi';
           .uri({ scheme: ['postgres', 'postgresql'] })
           .required(),
 
+        JWT_SECRET: Joi.string().min(32).required(),
+
         PORT: Joi.number().port().default(3000),
 
         NODE_ENV: Joi.string()

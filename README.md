@@ -35,7 +35,9 @@ $ npm install
 
 The local PostgreSQL service listens on port `5434` to avoid conflicting with
 other PostgreSQL instances on the host. Configure `DATABASE_URL` in `.env` to
-use `localhost:5434`, then start PostgreSQL and apply the Prisma migrations:
+use `localhost:5434`. Set `JWT_SECRET` in `.env` to a private random value of at
+least 32 characters (for example, generate one with `openssl rand -base64 48`).
+Then start PostgreSQL and apply the Prisma migrations:
 
 ```bash
 $ docker compose up -d
