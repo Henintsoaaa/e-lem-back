@@ -44,6 +44,12 @@ $ docker compose up -d
 $ npx prisma migrate dev
 ```
 
+For local frontend development, set `CORS_ORIGIN=http://localhost:5173` and
+`FRONTEND_URL=http://localhost:5173` in `.env`. The first allows browser requests
+from Vite; the second sets the destination for account activation and password
+reset links. If SMTP is not configured in development, those links are written
+to the backend log.
+
 ## Compile and run the project
 
 ```bash

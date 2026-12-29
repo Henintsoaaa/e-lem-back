@@ -97,7 +97,7 @@ export class AuthService {
       new Date(Date.now() + duree * 60_000),
     );
 
-    const front = process.env.FRONT_URL ?? 'http://localhost:5173';
+    const front = process.env.FRONTEND_URL ?? 'http://localhost:5173';
 
     const route = activation ? 'activer' : 'reinitialiser';
     const url = `${front.replace(/\/$/, '')}/${route}?token=${encodeURIComponent(token)}`;
