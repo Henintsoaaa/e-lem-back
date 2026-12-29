@@ -555,7 +555,10 @@ async function main() {
       },
     },
     {
-      legacyTitles: ['Quiz de fin de séance – Séance 2'],
+      legacyTitles: [
+        'Quiz de fin de séance – Séance 2',
+        'Quiz de fin de séance – Bonus numérique',
+      ],
       order: 3,
       type: 'QUIZ' as const,
       titleI18n: fr('Quiz de fin de séance – Bonus numérique'),
@@ -756,7 +759,281 @@ async function main() {
     }
   }
 
-  console.log('Seed terminé : FBM, séances 1 et 2, quiz de révision');
+  const seance3 = {
+    titleI18n: fr('Séance 3 – Réagir aux pressions des proches'),
+    keyMessageI18n: fr(
+      'Les amis et la famille peuvent nous pousser à changer notre apparence, parfois sans s’en rendre compte. Nous pouvons apprendre à reconnaître ces pressions et à les contester.',
+    ),
+  };
+  const module3 = await prisma.learningModule.upsert({
+    where: { badgeId_order: { badgeId: badge.id, order: 3 } },
+    update: seance3,
+    create: { badgeId: badge.id, order: 3, ...seance3 },
+  });
+
+  const activitesSeance3 = [
+    {
+      legacyTitles: ['Patrouille Pression'],
+      order: 1,
+      type: 'LECTURE' as const,
+      titleI18n: fr('Patrouille Pression'),
+      objectiveI18n: fr(
+        'Tenir tête aux normes de beauté en identifiant les pressions exercées par les proches et en proposant des réponses adaptées.',
+      ),
+      instructionI18n: fr(
+        'Pour chaque scénario, lis la situation et réponds aux trois étapes P-C-A : Quel est le problème ? Quelles sont les conséquences néfastes ? Que ferais-tu à la place de la personne ? Passe ensuite à un autre personnage et termine avec les pistes de conseil proposées.',
+      ),
+      durationMinutes: 30,
+      privateResponse: true,
+      configuration: {
+        format: 'Patrouille de trois personnes puis synthèse en Super Brigade',
+        methode: [
+          {
+            lettre: 'P',
+            question: 'Quel est le problème ?',
+            aide: 'Nommer la norme de beauté ou le commentaire problématique.',
+          },
+          {
+            lettre: 'C',
+            question: 'Quelles sont les conséquences néfastes ?',
+            aide: 'Décrire les effets possibles sur les émotions, la santé, les relations ou les habitudes.',
+          },
+          {
+            lettre: 'A',
+            question: 'Que ferais-tu à sa place ?',
+            aide: 'Proposer une réponse respectueuse, ferme et utile pour soutenir la personne.',
+          },
+        ],
+        scenarios: [
+          {
+            personnage: 'Duma',
+            situation:
+              'Sa grand-mère repropose du riz à tout le monde sauf à Duma et lui dit : « Il faut que tu restes mince, ma chérie. »',
+            conseil:
+              'La grand-mère fait comprendre qu’il faut moins manger et perdre du poids. Duma pourrait demander à quelqu’un de lui passer le riz, puis expliquer calmement qu’elle essaie d’aimer son corps sans le changer.',
+          },
+          {
+            personnage: 'Amir',
+            situation:
+              'Après un match de cricket, le père d’Amir commente que les autres joueurs sont bien plus grands que lui.',
+            conseil:
+              'Ce commentaire associe la taille à la valeur ou à la capacité. Amir pourrait dire qu’il est fier de sa famille et qu’il est là pour pratiquer le sport qu’il aime.',
+          },
+          {
+            personnage: 'Salma',
+            situation:
+              'À l’école, une amie s’empêche de manger au régime et une autre dit qu’elle ne porte pas de short ou de jupe parce qu’elle déteste ses jambes.',
+            conseil:
+              'Salma pourrait encourager ses amies à manger suffisamment, à porter les vêtements qu’elles aiment et à s’habiller ensemble pour se soutenir.',
+          },
+          {
+            personnage: 'Jessie',
+            situation:
+              'Sur les réseaux sociaux, les amis de Jessie partagent des astuces pour avoir les dents plus blanches, et Jessie voit beaucoup de commentaires sur son apparence.',
+            conseil:
+              'Jessie pourrait faire une pause sur les réseaux sociaux, réfléchir aux comptes qui lui font du mal et choisir des contenus plus positifs.',
+          },
+          {
+            personnage: 'Un groupe de copines',
+            situation:
+              'À une fête, les filles entendent une mère dire : « Impossible de laisser qui que ce soit voir mes poils aux jambes – c’est affreux ! »',
+            conseil:
+              'Les copines pourraient remarquer que cette remarque répand l’idée selon laquelle les femmes ne devraient pas avoir de poils, puis se rappeler qu’elles n’ont pas besoin de se conformer à cette norme.',
+          },
+        ],
+        rappel:
+          'Notre poids, notre taille, les poils de notre corps ou l’apparence de nos dents ne définissent pas notre beauté, notre santé ou notre valeur.',
+      },
+    },
+    {
+      legacyTitles: ['Réflexions – Mon journal LEM'],
+      order: 2,
+      type: 'TEXTE' as const,
+      titleI18n: fr('Réflexions – Mon journal LEM'),
+      objectiveI18n: fr(
+        'Réconforter la personne dans son rapport à son corps à partir de ses fonctions, de ses qualités vécues et de son apparence.',
+      ),
+      instructionI18n: fr(
+        'Réponds personnellement aux trois questions ci-dessous. Tes réponses restent privées par défaut et tu peux passer une question si tu le souhaites.',
+      ),
+      durationMinutes: 10,
+      privateResponse: true,
+      proofType: 'TEXTE' as const,
+      configuration: {
+        questionsReflexion: [
+          'Quelles sont trois parties de ton corps que tu apprécies pour ce qu’elles te permettent de faire ?',
+          'Quelles sont trois choses positives que tu peux dire à ton corps quand tu es mécontente de ton apparence ?',
+          'Quelles sont trois parties de ton corps dont tu apprécies l’apparence ?',
+        ],
+        consigne:
+          'Tu peux choisir des parties faciles à aimer, mais aussi celles que la société rend plus difficile d’apprécier, comme le ventre, les jambes ou la peau.',
+        exemples: [
+          'Mes jambes me permettent de marcher, de courir et de danser.',
+          'Mon corps fait de son mieux pour moi.',
+          'Merci à mes yeux de me permettre de découvrir le monde.',
+        ],
+      },
+    },
+    {
+      legacyTitles: ['Quiz de fin de séance – Séance 3'],
+      order: 3,
+      type: 'QUIZ' as const,
+      titleI18n: fr('Quiz de fin de séance – Bonus numérique'),
+      objectiveI18n: fr(
+        'Réviser les notions clés de la séance 3 : pressions des proches, méthode P-C-A, conséquences et réponses de soutien.',
+      ),
+      instructionI18n: fr(
+        'Réponds aux cinq questions pour vérifier ta compréhension. Chaque réponse affiche une correction avec une courte explication.',
+      ),
+      durationMinutes: 5,
+      mandatory: false,
+      privateResponse: false,
+      configuration: {
+        bonus: true,
+        nombreDeQuestions: 5,
+        feedbackAutomatiqueDisponible: true,
+      },
+    },
+  ];
+
+  const existingActivities3 = await prisma.activity.findMany({
+    where: { moduleId: module3.id },
+  });
+  const savedActivities3: Awaited<ReturnType<typeof prisma.activity.create>>[] =
+    [];
+  for (const activity of activitesSeance3) {
+    const { legacyTitles, order, ...data } = activity;
+    const existing = existingActivities3.find((candidate) =>
+      legacyTitles.includes((candidate.titleI18n as { fr?: string }).fr ?? ''),
+    );
+    const saved = existing
+      ? await prisma.activity.update({
+          where: { id: existing.id },
+          data: { ...data, order },
+        })
+      : await prisma.activity.create({
+          data: { ...data, moduleId: module3.id, order },
+        });
+    savedActivities3.push(saved);
+  }
+
+  const quiz3 = savedActivities3[2];
+  const quiz3Questions = [
+    {
+      statement:
+        'Une personne peut-elle diffuser une norme de beauté sans s’en rendre compte ?',
+      choices: [
+        {
+          text: 'Oui, un commentaire peut reprendre une norme sociale même avec de bonnes intentions.',
+          correct: true,
+        },
+        {
+          text: 'Non, les normes de beauté sont toujours diffusées volontairement.',
+          correct: false,
+        },
+        {
+          text: 'Non, seul un média professionnel peut diffuser une norme.',
+          correct: false,
+        },
+      ],
+    },
+    {
+      statement: 'Dans la méthode P-C-A, que signifie la lettre P ?',
+      choices: [
+        {
+          text: 'Identifier le problème et la norme de beauté qui se cache derrière la situation.',
+          correct: true,
+        },
+        { text: 'Accepter sans discuter la remarque reçue.', correct: false },
+        { text: 'Choisir uniquement une réponse physique.', correct: false },
+      ],
+    },
+    {
+      statement:
+        'Quelle conséquence un commentaire sur l’apparence peut-il avoir ?',
+      choices: [
+        {
+          text: 'Il peut provoquer de la honte, de l’inquiétude ou le désir de changer son corps.',
+          correct: true,
+        },
+        {
+          text: 'Il améliore automatiquement la confiance en soi.',
+          correct: false,
+        },
+        {
+          text: 'Il permet toujours de savoir exactement ce qui est sain.',
+          correct: false,
+        },
+      ],
+    },
+    {
+      statement:
+        'Quelle réponse pourrait aider une personne soumise à une pression liée à son apparence ?',
+      choices: [
+        {
+          text: 'Nommer la pression, expliquer son ressenti et proposer une autre façon de voir la situation.',
+          correct: true,
+        },
+        {
+          text: 'Se moquer d’elle pour lui faire oublier la remarque.',
+          correct: false,
+        },
+        {
+          text: 'Lui dire qu’elle doit changer immédiatement son apparence.',
+          correct: false,
+        },
+      ],
+    },
+    {
+      statement: 'Quel est l’objectif d’un message de soutien ?',
+      choices: [
+        {
+          text: 'Aider la personne à se sentir valorisée au-delà de son apparence.',
+          correct: true,
+        },
+        {
+          text: 'Comparer son apparence à celle d’une autre personne.',
+          correct: false,
+        },
+        {
+          text: 'Promettre qu’elle sera heureuse seulement si elle change.',
+          correct: false,
+        },
+      ],
+    },
+  ];
+
+  for (const [questionIndex, questionData] of quiz3Questions.entries()) {
+    const order = questionIndex + 1;
+    const question = await prisma.question.upsert({
+      where: { activityId_order: { activityId: quiz3.id, order } },
+      update: { type: 'QCM', statementI18n: fr(questionData.statement) },
+      create: {
+        activityId: quiz3.id,
+        order,
+        type: 'QCM',
+        statementI18n: fr(questionData.statement),
+      },
+    });
+
+    for (const [choiceIndex, choiceData] of questionData.choices.entries()) {
+      const choiceOrder = choiceIndex + 1;
+      await prisma.choice.upsert({
+        where: {
+          questionId_order: { questionId: question.id, order: choiceOrder },
+        },
+        update: { textI18n: fr(choiceData.text), correct: choiceData.correct },
+        create: {
+          questionId: question.id,
+          order: choiceOrder,
+          textI18n: fr(choiceData.text),
+          correct: choiceData.correct,
+        },
+      });
+    }
+  }
+
+  console.log('Seed terminé : FBM, séances 1, 2 et 3');
 }
 
 main()
